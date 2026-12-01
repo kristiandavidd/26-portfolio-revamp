@@ -42,9 +42,17 @@ const ACTIVE_LINE = 0.35;
 
 export function BottomNav() {
   const pathname = usePathname();
+
+  // Remounting the dock per route drops the section measured on the page we
+  // came from. Landing on the home page then places the pill by measurement
+  // instead of sliding it across the dock from the old position.
+  return <SectionDock key={pathname} pathname={pathname} />;
+}
+
+function SectionDock({ pathname }: { pathname: string }) {
   const onHome = pathname === "/";
-  const [active, setActive] = useState(SECTIONS[0].id);
-  const activeRef = useRef(SECTIONS[0].id);
+  const [active, setActive] = useState<string | null>(null);
+  const activeRef = useRef<string | null>(null);
   const lenis = useLenis();
 
   useEffect(() => {
@@ -65,10 +73,14 @@ export function BottomNav() {
       setActive(current);
     };
 
-    measure();
+    // The first read waits a frame: ScrollReset jumps to the wanted section in
+    // its own effect, and measuring before that would pick the position we are
+    // about to leave.
+    const frame = requestAnimationFrame(measure);
     window.addEventListener("scroll", measure, { passive: true });
     window.addEventListener("resize", measure);
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener("scroll", measure);
       window.removeEventListener("resize", measure);
     };
@@ -107,13 +119,12 @@ export function BottomNav() {
       {/* One pill, moved by its own transform. It used to be a shared layout
           animation, but the dock is fixed: a scroll jump on a route change
           changed its measured page position and the pill flew in from outside
-          the container before settling. Keying it by pathname remounts the pill
-          on navigation, so a route-driven change lands in place instead of
-          sliding after the user has already left the page. The slide is kept
-          for the scroll tracking on the home page, where the pill persists. */}
+          the container before settling. The dock remounts per route, so the
+          pill is already in place on arrival instead of sliding after the user
+          has left the page; the slide stays for the scroll tracking on the home
+          page, where the pill persists. */}
       {activeIndex >= 0 ? (
         <span
-          key={pathname}
           aria-hidden
           className="pointer-events-none absolute left-1.5 top-1.5 h-10 w-10 rounded-full bg-orange transition-transform duration-300 ease-out motion-reduce:transition-none"
           style={{
