@@ -227,7 +227,9 @@ export function ProjectNext({ project }: { project: Project }) {
         />
       ) : null}
 
-      <Container className="relative z-10 pb-14 sm:pb-20">
+      {/* The foot clears the floating section dock at the end of the scroll,
+          the way the home footer does. */}
+      <Container className="relative z-10 pb-28 sm:pb-20">
         <Link
           href={`/projects/${project.slug}`}
           className="group block"

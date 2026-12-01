@@ -2,7 +2,8 @@
 
 import { motion } from "framer-motion";
 import { useLenis } from "lenis/react";
-import { usePathname, useRouter } from "next/navigation";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Award,
   Briefcase,
@@ -35,7 +36,6 @@ const ACTIVE_LINE = 0.35;
 
 export function BottomNav() {
   const pathname = usePathname();
-  const router = useRouter();
   const onHome = pathname === "/";
   const [active, setActive] = useState(SECTIONS[0].id);
   const activeRef = useRef(SECTIONS[0].id);
@@ -68,16 +68,10 @@ export function BottomNav() {
     };
   }, [onHome]);
 
+  // On the home page the nav scrolls to the section itself; elsewhere the
+  // anchors do not exist, so the link goes back to the home page at that
+  // section and ScrollReset takes care of the position.
   const scrollTo = (id: string) => {
-    // Off the home page the anchors do not exist, so the nav becomes a link
-    // back to the home page at the section it names.
-    if (!onHome) {
-      // The scroll controller owns positioning, so the hash is left to
-      // ScrollReset rather than Next's own scroll handling.
-      router.push(`/#${id}`, { scroll: false });
-      return;
-    }
-
     const el = document.getElementById(id);
     if (!el) return;
     if (lenis) {
@@ -107,10 +101,15 @@ export function BottomNav() {
         const Icon = section.icon;
         const isActive = current === section.id;
         return (
-          <button
+          <Link
             key={section.id}
-            type="button"
-            onClick={() => scrollTo(section.id)}
+            href={`/#${section.id}`}
+            scroll={false}
+            onClick={(event) => {
+              if (!onHome) return;
+              event.preventDefault();
+              scrollTo(section.id);
+            }}
             aria-label={section.label}
             aria-current={isActive}
             title={section.label}
@@ -128,7 +127,7 @@ export function BottomNav() {
               strokeWidth={2}
               className={`relative z-10 ${isActive ? "text-white" : ""}`}
             />
-          </button>
+          </Link>
         );
       })}
     </nav>

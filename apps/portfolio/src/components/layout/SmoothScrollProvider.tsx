@@ -20,9 +20,7 @@ function ScrollReset() {
 
   useEffect(() => {
     const hash = window.location.hash.slice(1);
-    const target = hash
-      ? document.getElementById(decodeURIComponent(hash))
-      : null;
+    const target = hash ? document.getElementById(hash) : null;
 
     if (lenis) {
       // Measured first: the new document is a different height, and Lenis clamps
