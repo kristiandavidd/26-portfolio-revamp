@@ -13,6 +13,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { setPendingSection } from "./SmoothScrollProvider";
 
 /**
  * The five anchors the dock offers, in the order they appear on the page.
@@ -68,9 +69,9 @@ export function BottomNav() {
     };
   }, [onHome]);
 
-  // On the home page the nav scrolls to the section itself; elsewhere the
-  // anchors do not exist, so the link goes back to the home page at that
-  // section and ScrollReset takes care of the position.
+  // On the home page the nav scrolls to the section itself. Elsewhere the
+  // anchors do not exist, so the click goes back to the home page and the
+  // wanted section is handed to ScrollReset in memory — no hash in the URL.
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
@@ -103,10 +104,13 @@ export function BottomNav() {
         return (
           <Link
             key={section.id}
-            href={`/#${section.id}`}
+            href="/"
             scroll={false}
             onClick={(event) => {
-              if (!onHome) return;
+              if (!onHome) {
+                setPendingSection(section.id);
+                return;
+              }
               event.preventDefault();
               scrollTo(section.id);
             }}
