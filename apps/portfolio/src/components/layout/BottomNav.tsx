@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useLenis } from "lenis/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -29,6 +28,12 @@ const SECTIONS: { id: string; label: string; icon: LucideIcon }[] = [
   { id: "projects", label: "Projects", icon: FolderKanban },
   { id: "certifications", label: "Certifications", icon: Award },
 ];
+
+// The width of one item and the gap-0.5 between them, in px. The active pill
+// is placed with these rather than measured, so it never depends on where the
+// fixed dock happens to sit in the page when the route changes.
+const ITEM_SIZE = 40;
+const ITEM_GAP = 2;
 
 // Fraction down the viewport that counts as the "active line". A section
 // becomes active once its top crosses above this line; this works regardless
@@ -92,12 +97,26 @@ export function BottomNav() {
     : pathname.startsWith("/projects/")
       ? "projects"
       : null;
+  const activeIndex = SECTIONS.findIndex((section) => section.id === current);
 
   return (
     <nav
       aria-label="Section navigation"
-      className="flex items-center gap-0.5 rounded-full border border-line bg-white/90 p-1.5 shadow-lg backdrop-blur"
+      className="relative flex items-center gap-0.5 overflow-hidden rounded-full border border-line bg-white/90 p-1.5 shadow-lg backdrop-blur"
     >
+      {/* One pill, moved by its own transform. It used to be a shared layout
+          animation, but the dock is fixed: a scroll jump on a route change
+          changed its measured page position and the pill flew in from outside
+          the container before settling. */}
+      {activeIndex >= 0 ? (
+        <span
+          aria-hidden
+          className="pointer-events-none absolute left-1.5 top-1.5 h-10 w-10 rounded-full bg-orange transition-transform duration-300 ease-out motion-reduce:transition-none"
+          style={{
+            transform: `translateX(${activeIndex * (ITEM_SIZE + ITEM_GAP)}px)`,
+          }}
+        />
+      ) : null}
       {SECTIONS.map((section) => {
         const Icon = section.icon;
         const isActive = current === section.id;
@@ -117,19 +136,13 @@ export function BottomNav() {
             aria-label={section.label}
             aria-current={isActive}
             title={section.label}
-            className="relative flex h-10 w-10 items-center justify-center rounded-full text-black/40 transition-colors hover:text-black"
+            className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full text-black/40 transition-colors hover:text-black"
           >
-            {isActive ? (
-              <motion.span
-                layoutId="bottomNavActive"
-                className="absolute inset-0 rounded-full bg-orange"
-                transition={{ type: "spring", stiffness: 380, damping: 30 }}
-              />
-            ) : null}
             <Icon
               size={18}
               strokeWidth={2}
-              className={`relative z-10 ${isActive ? "text-white" : ""}`}
+              className={`transition-colors duration-300 ${isActive ? "text-white" : ""
+                }`}
             />
           </Link>
         );
