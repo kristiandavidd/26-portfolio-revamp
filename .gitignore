@@ -41,3 +41,7 @@ next-env.d.ts
 # postman exports
 *.postman_collection.json
 !docs/api/*.postman_collection.json
+
+# local agent tooling
+.trae/
+skills-lock.json
