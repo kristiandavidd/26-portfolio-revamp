@@ -1,6 +1,5 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { BottomNav } from "./BottomNav";
 import { MusicToggle } from "./MusicToggle";
@@ -15,13 +14,10 @@ import { MusicToggle } from "./MusicToggle";
  * sibling in a shared centred row — bringing it back means rendering
  * ModeSwitch here again and nothing else.
  *
- * The section nav is kept off the project detail pages, where the anchors it
- * targets do not exist.
+ * The section nav stays on every page. Off the home page its anchors do not
+ * exist, so the nav links back to the matching section there instead.
  */
 export function BottomBar({ musicUrl }: { musicUrl: string | null }) {
-  const pathname = usePathname();
-  const withNav = pathname === "/";
-
   return (
     <motion.div
       initial={{ y: 40, opacity: 0 }}
@@ -30,7 +26,7 @@ export function BottomBar({ musicUrl }: { musicUrl: string | null }) {
       className="fixed inset-x-0 bottom-5 z-50 flex justify-center px-4"
     >
       <div className="flex items-center gap-3">
-        {withNav ? <BottomNav /> : null}
+        <BottomNav />
         {musicUrl ? <MusicToggle src={musicUrl} /> : null}
       </div>
     </motion.div>

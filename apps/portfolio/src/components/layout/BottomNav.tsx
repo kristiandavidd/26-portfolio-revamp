@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useLenis } from "lenis/react";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Award,
   Briefcase,
@@ -33,11 +34,16 @@ const SECTIONS: { id: string; label: string; icon: LucideIcon }[] = [
 const ACTIVE_LINE = 0.35;
 
 export function BottomNav() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const onHome = pathname === "/";
   const [active, setActive] = useState(SECTIONS[0].id);
   const activeRef = useRef(SECTIONS[0].id);
   const lenis = useLenis();
 
   useEffect(() => {
+    if (!onHome) return;
+
     const measure = () => {
       const line = window.innerHeight * ACTIVE_LINE;
       let current = SECTIONS[0].id;
@@ -60,9 +66,18 @@ export function BottomNav() {
       window.removeEventListener("scroll", measure);
       window.removeEventListener("resize", measure);
     };
-  }, []);
+  }, [onHome]);
 
   const scrollTo = (id: string) => {
+    // Off the home page the anchors do not exist, so the nav becomes a link
+    // back to the home page at the section it names.
+    if (!onHome) {
+      // The scroll controller owns positioning, so the hash is left to
+      // ScrollReset rather than Next's own scroll handling.
+      router.push(`/#${id}`, { scroll: false });
+      return;
+    }
+
     const el = document.getElementById(id);
     if (!el) return;
     if (lenis) {
@@ -75,6 +90,14 @@ export function BottomNav() {
     }
   };
 
+  // A case page belongs to the projects section, so that is the item shown as
+  // current while off the home page.
+  const current = onHome
+    ? active
+    : pathname.startsWith("/projects/")
+      ? "projects"
+      : null;
+
   return (
     <nav
       aria-label="Section navigation"
@@ -82,7 +105,7 @@ export function BottomNav() {
     >
       {SECTIONS.map((section) => {
         const Icon = section.icon;
-        const isActive = active === section.id;
+        const isActive = current === section.id;
         return (
           <button
             key={section.id}
