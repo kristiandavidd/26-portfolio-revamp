@@ -102,14 +102,18 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Section navigation"
-      className="relative flex items-center gap-0.5 overflow-hidden rounded-full border border-line bg-white/90 p-1.5 shadow-lg backdrop-blur"
+      className="relative flex items-center gap-0.5 rounded-full border border-line bg-white/90 p-1.5 shadow-lg backdrop-blur"
     >
       {/* One pill, moved by its own transform. It used to be a shared layout
           animation, but the dock is fixed: a scroll jump on a route change
           changed its measured page position and the pill flew in from outside
-          the container before settling. */}
+          the container before settling. Keying it by pathname remounts the pill
+          on navigation, so a route-driven change lands in place instead of
+          sliding after the user has already left the page. The slide is kept
+          for the scroll tracking on the home page, where the pill persists. */}
       {activeIndex >= 0 ? (
         <span
+          key={pathname}
           aria-hidden
           className="pointer-events-none absolute left-1.5 top-1.5 h-10 w-10 rounded-full bg-orange transition-transform duration-300 ease-out motion-reduce:transition-none"
           style={{
