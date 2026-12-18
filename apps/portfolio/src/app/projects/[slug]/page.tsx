@@ -27,14 +27,16 @@ export async function generateMetadata({
     title: project.name,
     description: project.blurb,
     keywords: Array.from(
-      new Set([
-        project.name,
-        ...project.tags,
-        `${profile.name} project`,
-        "Fullstack web development",
-        "Web application case study",
-        project.role,
-      ])
+      new Set(
+        [
+          project.name,
+          ...project.tags,
+          `${profile.name} project`,
+          "Fullstack web development",
+          "Web application case study",
+          project.role,
+        ].filter((keyword): keyword is string => Boolean(keyword))
+      )
     ),
     alternates: {
       canonical: `/projects/${project.slug}`,

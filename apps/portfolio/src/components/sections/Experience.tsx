@@ -52,7 +52,7 @@ function Panel({
   return (
     <article
       ref={ref}
-      className={`relative rounded-3xl p-5 transition-opacity duration-500 sm:p-7 lg:w-[52vw] lg:shrink-0 lg:snap-start ${lit ? "opacity-100" : "opacity-35"
+      className={`relative flex flex-col rounded-3xl p-5 transition-opacity duration-500 sm:p-7 lg:w-[52vw] lg:shrink-0 lg:snap-start ${lit ? "opacity-100" : "opacity-35"
         }`}
     >
       {/* The wash marks the panel in hand. It is sized to the panel's own padding
@@ -65,37 +65,28 @@ function Panel({
           }`}
       />
 
-      <div className="relative flex items-start gap-4 sm:gap-6">
-        {/* No frame and no padding: these marks are supplied as full-bleed
-            artwork, so the tile only rounds the corners. */}
-        <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl sm:h-20 sm:w-20">
-          {item.logo ? (
-            <Image
-              src={item.logo}
-              alt={`${item.company} logo`}
-              fill
-              sizes="80px"
-              className="object-cover"
-            />
-          ) : null}
-        </div>
-
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            {item.current ? (
-              <span className="rounded-full border border-orange/40 bg-orange/10 px-2.5 py-0.5 font-mono text-[11px] tracking-wide text-orange uppercase">
-                Current
-              </span>
+      <div className="relative">
+        <div className="flex items-center gap-4 sm:gap-6">
+          {/* No frame and no padding: these marks are supplied as full-bleed
+              artwork, so the tile only rounds the corners. */}
+          <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl sm:h-20 sm:w-20">
+            {item.logo ? (
+              <Image
+                src={item.logo}
+                alt={`${item.company} logo`}
+                fill
+                sizes="80px"
+                className="object-cover"
+              />
             ) : null}
-            <span className="font-mono text-xs text-white/40">
-              {item.period}
-            </span>
           </div>
 
-          <h3 className="mt-3 text-2xl text-balance text-white sm:text-3xl lg:text-4xl font-display tracking-widest uppercase">
-            {item.company}
-          </h3>
-          <p className="mt-2 text-base text-orange sm:text-lg">{item.role}</p>
+          <div className="min-w-0">
+            <h3 className="text-2xl text-balance text-white sm:text-3xl lg:text-4xl font-display tracking-widest uppercase">
+              {item.company}
+            </h3>
+            <p className="mt-2 text-base text-orange sm:text-lg">{item.role}</p>
+          </div>
         </div>
       </div>
 
@@ -112,6 +103,10 @@ function Panel({
           </li>
         ))}
       </ul>
+
+      <span className="relative mt-auto block pt-6 font-mono text-xs text-white/40">
+        {item.period}
+      </span>
     </article>
   );
 }
