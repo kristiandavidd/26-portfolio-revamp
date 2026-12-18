@@ -139,6 +139,7 @@ async function main() {
     data: {
       id: 1,
       name: "Kristian David",
+      fullName: "Kristian David Adi Prasetya",
       location: "Semarang, Indonesia",
       email: "kristiandavid@dephilia.com",
       bio: "Being a software engineer here has meant following problems wherever they show up, then building the cleanest answer possible. That habit led to a variety of projects across web, mobile, and beyond, each with its own vibe. Let’s dive into those chapters and what was solved in each one.",

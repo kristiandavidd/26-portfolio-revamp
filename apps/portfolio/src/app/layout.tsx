@@ -1,27 +1,41 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
-import localFont from "next/font/local";
+import {
+  Barlow,
+  Fjalla_One,
+  Share_Tech_Mono,
+} from "next/font/google";
 import { BottomBar } from "@/components/layout/BottomBar";
+import { PageLoader } from "@/components/layout/PageLoader";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { getContent, getSettings } from "@/lib/content";
-import { EXPERTISE, JOB_TITLE, SITE_URL } from "@/lib/seo";
+import {
+  EXPERTISE,
+  JOB_TITLE,
+  KEYWORDS,
+  PERSONAL_URL,
+  SERVICES,
+  SITE_URL,
+  unique,
+} from "@/lib/seo";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const barlow = Barlow({
+  variable: "--font-barlow",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const fjallaOne = Fjalla_One({
+  variable: "--font-fjalla-one",
   subsets: ["latin"],
-});
-
-const axion = localFont({
-  src: "./fonts/font_axion.ttf",
-  variable: "--font-axion",
   weight: "400",
-  display: "swap",
+});
+
+const shareTechMono = Share_Tech_Mono({
+  variable: "--font-share-tech-mono",
+  subsets: ["latin"],
+  weight: "400",
 });
 
 // Every page reads content from the database, so the segment is rendered per
@@ -35,27 +49,29 @@ export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = settings.siteUrl || SITE_URL;
   const description =
     settings.siteDescription ||
-    `Portfolio of ${profile.name}, a ${role.toLowerCase()} in ${profile.location}. Laravel, Next.js and React systems for loyalty, ticketing, tournaments and IoT.`;
+    `Portfolio of ${profile.name}, a ${role.toLowerCase()} and IT consultant in ${profile.location}. Fullstack web development, company profile websites and custom Laravel, Next.js and React systems for loyalty, ticketing, tournaments and IoT.`;
   const portrait = profile.heroPortraitUrl;
 
-  const keywords = [
+  const keywords = unique([
     profile.name,
     ...(profile.fullName && profile.fullName !== profile.name
       ? [profile.fullName]
       : []),
     `${profile.name} portfolio`,
     `${profile.name} software engineer`,
+    `${profile.name} fullstack developer`,
     role,
-    "Fullstack Web Developer",
-    "Software Engineer Semarang",
-    "Laravel developer",
-    "Next.js developer",
-    "React developer",
-    "TypeScript developer",
-    "IoT developer",
     "Dephilia",
-    ...(profile.location ? [profile.location] : []),
-  ];
+    "Dephilia Solution",
+    ...KEYWORDS,
+    ...(profile.location
+      ? [
+        profile.location,
+        `${role} ${profile.location}`,
+        `Web Developer ${profile.location}`,
+      ]
+      : []),
+  ]);
 
   return {
     metadataBase: new URL(siteUrl),
@@ -126,9 +142,9 @@ export default async function RootLayout({
   const personId = `${siteUrl}/#person`;
   const description = settings.siteDescription || profile.bio;
   const currentCompany = experience.find((item) => item.current)?.company;
-  const sameAs = profile.socials
-    .map((social) => social.url)
-    .filter((url) => url.replace(/\/$/, "") !== siteUrl);
+  const sameAs = Array.from(
+    new Set([...profile.socials.map((social) => social.url), PERSONAL_URL])
+  ).filter((url) => url.replace(/\/$/, "") !== siteUrl);
 
   // One @graph rather than loose objects, so the person, the site and the
   // company resolve to a single entity for search engine and answer engine.
@@ -156,7 +172,7 @@ export default async function RootLayout({
         name: role,
         skills: EXPERTISE.join(", "),
       },
-      knowsAbout: EXPERTISE,
+      knowsAbout: unique([...EXPERTISE, ...SERVICES]),
       ...(sameAs.length > 0 ? { sameAs } : {}),
     },
     {
@@ -188,6 +204,34 @@ export default async function RootLayout({
       description: dephilia.description,
       founder: { "@id": personId },
     },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${siteUrl}/#services`,
+      name: `${profile.name} — Fullstack Development & IT Consulting`,
+      description: `Fullstack web development, company profile websites, custom web applications and IT consulting by ${profile.name}.`,
+      url: siteUrl,
+      founder: { "@id": personId },
+      provider: { "@id": personId },
+      areaServed: [
+        { "@type": "Place", name: "Semarang, Indonesia" },
+        { "@type": "Country", name: "Indonesia" },
+        "Worldwide",
+      ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: `Services by ${profile.name}`,
+        itemListElement: SERVICES.map((service, index) => ({
+          "@type": "Offer",
+          position: index + 1,
+          itemOffered: {
+            "@type": "Service",
+            name: service,
+            serviceType: service,
+            provider: { "@id": personId },
+          },
+        })),
+      },
+    },
     ...(projects.length > 0
       ? [
         {
@@ -213,12 +257,23 @@ export default async function RootLayout({
       : []),
   ];
 
+  const aboutBackground = profile.aboutBackgroundUrl
+    ? `url("${profile.aboutBackgroundUrl.replace(/"/g, "%22")}")`
+    : undefined;
+
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${jetbrainsMono.variable} ${axion.variable} h-full antialiased`}
+      className={`${barlow.variable} ${fjallaOne.variable} ${shareTechMono.variable} h-full bg-black antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-white text-black">
+      <body
+        className="flex min-h-full flex-col bg-black text-black"
+        style={
+          aboutBackground
+            ? ({ "--about-bg": aboutBackground } as CSSProperties)
+            : undefined
+        }
+      >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -230,6 +285,7 @@ export default async function RootLayout({
         />
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
         <BottomBar musicUrl={general.music?.url ?? null} />
+        <PageLoader />
       </body>
     </html>
   );

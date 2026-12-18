@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ScrambleText } from "./ScrambleText";
 
 type SectionHeaderProps = {
   title: string;
@@ -29,18 +30,16 @@ export function SectionHeader({
       className={`${measure} ${isCentered ? "mx-auto text-center" : ""}`.trim()}
     >
       <h2
-        className={`font-display text-3xl tracking-widest text-balance uppercase sm:text-4xl ${
-          isDark ? "text-white" : ""
-        }`.trim()}
+        className={`font-display text-[1.75rem] leading-[1.1] tracking-widest text-balance uppercase sm:text-[2.25rem] ${isDark ? "text-white" : ""
+          }`.trim()}
       >
-        {title}
+        <ScrambleText text={title} />
       </h2>
       {children}
       {description ? (
         <p
-          className={`mt-4 leading-relaxed ${
-            isDark ? "text-white/70" : "text-muted"
-          }`}
+          className={`mt-4 leading-relaxed ${isDark ? "text-white/70" : "text-muted"
+            }`}
         >
           {description}
         </p>

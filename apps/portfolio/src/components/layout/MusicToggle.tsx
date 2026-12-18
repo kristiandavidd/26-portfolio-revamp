@@ -116,7 +116,7 @@ export function MusicToggle({
         aria-label={label}
         aria-pressed={playing && !muted}
         title={label}
-        className="flex h-12 w-12 items-center justify-center rounded-full border border-line bg-white/90 text-black/55 shadow-lg backdrop-blur transition-colors hover:text-orange"
+        className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-line bg-white/90 text-black/55 shadow-lg backdrop-blur transition-[color,border-color,transform] duration-300 ease-out hover:scale-105 hover:border-orange/40 hover:text-orange active:scale-95 motion-reduce:transform-none motion-reduce:transition-none"
       >
         {muted ? (
           <VolumeX size={16} aria-hidden />

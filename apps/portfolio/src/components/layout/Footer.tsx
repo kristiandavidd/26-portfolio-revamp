@@ -203,12 +203,12 @@ export function Footer({ profile }: { profile: ProfileView }) {
               ways to reach him sit at its foot. Nothing here is set large: this
               is a sign-off, and the section index the panel used to carry
               already lives in the dock that floats over the bottom of the page. */}
-          <div>
+          <div className="text-center sm:text-left">
             <p className="font-mono text-[10px] tracking-[0.25em] text-white/40 uppercase">
               {profile.name}
             </p>
 
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/60">
+            <p className="mt-1 max-w-sm text-sm leading-relaxed text-white/60">
               {profile.footerTagline}
             </p>
           </div>
@@ -220,40 +220,52 @@ export function Footer({ profile }: { profile: ProfileView }) {
               the same band under the backdrop. */}
           <div aria-hidden className="min-h-[9rem] flex-1 sm:min-h-0" />
 
-          <ul className="-ml-2 flex flex-wrap gap-1">
-            <li>
-              <a
-                href={`mailto:${profile.email}`}
-                aria-label="Email"
-                title={profile.email}
-                className="flex h-9 w-9 items-center justify-center rounded-full text-white/55 transition-colors hover:bg-white/10 hover:text-orange"
-              >
-                <Mail size={16} />
-              </a>
-            </li>
+          <div className="flex flex-col items-center justify-center gap-1 sm:flex-row sm:items-center sm:justify-start">
+            <span className="relative block h-10 w-10 shrink-0">
+              <Image
+                src="/butterfly-loader.webp"
+                alt=""
+                fill
+                sizes="40px"
+                className="object-contain"
+              />
+            </span>
 
-            {profile.socials.map((social) => {
-              const Icon =
-                SOCIAL_ICONS[social.icon] ??
-                SOCIAL_ICONS[social.label] ??
-                Globe;
+            <ul className="flex flex-wrap justify-center gap-1 sm:justify-start">
+              <li>
+                <a
+                  href={`mailto:${profile.email}`}
+                  aria-label="Email"
+                  title={profile.email}
+                  className="flex h-9 w-9 items-center justify-center rounded-full text-white/55 transition-colors hover:bg-white/10 hover:text-orange"
+                >
+                  <Mail size={16} />
+                </a>
+              </li>
 
-              return (
-                <li key={social.url}>
-                  <a
-                    href={social.url}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    aria-label={social.label}
-                    title={social.label}
-                    className="flex h-9 w-9 items-center justify-center rounded-full text-white/55 transition-colors hover:bg-white/10 hover:text-orange"
-                  >
-                    <Icon size={16} />
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
+              {profile.socials.map((social) => {
+                const Icon =
+                  SOCIAL_ICONS[social.icon] ??
+                  SOCIAL_ICONS[social.label] ??
+                  Globe;
+
+                return (
+                  <li key={social.url}>
+                    <a
+                      href={social.url}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      aria-label={social.label}
+                      title={social.label}
+                      className="flex h-9 w-9 items-center justify-center rounded-full text-white/55 transition-colors hover:bg-white/10 hover:text-orange"
+                    >
+                      <Icon size={16} />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
 
           <div className="mt-8 border-t border-white/10 pt-6">
             <p className="text-center font-mono text-[10px] tracking-[0.2em] text-white/35 uppercase">

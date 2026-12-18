@@ -85,7 +85,7 @@ export default async function WishlistPage() {
 
         {pending.length > 0 ? (
           <section className="mt-14">
-            <h2 className="font-display text-3xl leading-none">Still to do</h2>
+            <h2 className="font-display text-2xl leading-none">Still to do</h2>
             <ul className="mt-5 divide-y divide-line border-y border-line">
               {pending.map((item) => (
                 <WishlistRow key={item.id} item={item} />
@@ -96,7 +96,7 @@ export default async function WishlistPage() {
 
         {done.length > 0 ? (
           <section className="mt-14">
-            <h2 className="font-display text-3xl leading-none">Already done</h2>
+            <h2 className="font-display text-2xl leading-none">Already done</h2>
             <ul className="mt-5 divide-y divide-line border-y border-line">
               {done.map((item) => (
                 <WishlistRow key={item.id} item={item} />

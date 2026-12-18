@@ -142,10 +142,10 @@ export function Community({ items }: { items: CommunityRoleView[] }) {
                       {/* Masked, so the programme rises into place instead of
                           being there. The padding keeps descenders off the clip
                           edge; the negative margin takes the space back. */}
-                      <div className="-mb-1 overflow-hidden pb-1">
+                      <div className="-mb-2 overflow-hidden pb-2">
                         <motion.h3
                           variants={programme}
-                          className="font-display text-[1.5rem] leading-[1.05] text-balance text-black uppercase sm:text-[1.9rem]"
+                          className="font-display text-[1.375rem] leading-[1.1] text-balance text-black uppercase sm:text-[1.75rem]"
                         >
                           {entry.programme}
                         </motion.h3>

@@ -67,7 +67,7 @@ export default async function PlacesPage() {
                   </div>
 
                   <div className="flex flex-1 flex-col p-5">
-                    <h2 className="font-display text-2xl leading-none">
+                    <h2 className="font-display text-xl leading-none">
                       {place.name}
                     </h2>
                     {place.region ? (

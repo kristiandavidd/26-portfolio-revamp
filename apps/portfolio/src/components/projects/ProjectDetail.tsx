@@ -9,10 +9,12 @@ import {
   useScroll,
   useTransform,
   type MotionValue,
+  type Variants,
 } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import type { ProjectView } from "@repo/db";
 import { Container, EASE_STOPS, easedRange } from "@repo/ui";
+import { usePageReveal } from "@/lib/page-reveal";
 
 const DEFAULT_ACCENT = "#ff5c1a";
 
@@ -66,9 +68,8 @@ function Scene({
           onLoad={() => setReady(true)}
           // Blurs up to sharp on decode: a full-bleed image arriving as a hard
           // rectangle reads as a strike against the words in front of it.
-          className={`object-cover transition-[opacity,filter] duration-[1200ms] ease-out ${
-            ready ? "opacity-80 blur-0" : "opacity-0 blur-2xl"
-          }`}
+          className={`object-cover transition-[opacity,filter] duration-[1200ms] ease-out ${ready ? "opacity-80 blur-0" : "opacity-0 blur-2xl"
+            }`}
         />
       </motion.span>
 
@@ -98,6 +99,7 @@ export function ProjectHero({
 }) {
   const ref = useRef<HTMLElement>(null);
   const still = useReducedMotion();
+  const revealed = usePageReveal();
   const accent = project.accent ?? DEFAULT_ACCENT;
 
   const { scrollYProgress } = useScroll({
@@ -110,6 +112,27 @@ export function ProjectHero({
   const sceneY = useTransform(scrollYProgress, EASE_STOPS, easedRange(0, 130));
   const openY = useTransform(scrollYProgress, EASE_STOPS, easedRange(0, -80));
   const openFade = useTransform(scrollYProgress, [0.8, 1], [1, 0]);
+
+  // The mark, name, rule and summary settle in one after another as the loader
+  // curtain lifts, so the page opens rather than simply appearing.
+  const container: Variants = {
+    hidden: {},
+    show: {
+      transition: still
+        ? { staggerChildren: 0 }
+        : { delayChildren: 0.12, staggerChildren: 0.1 },
+    },
+  };
+  const item: Variants = still
+    ? { hidden: { opacity: 1, y: 0 }, show: { opacity: 1, y: 0 } }
+    : {
+      hidden: { opacity: 0, y: 20 },
+      show: {
+        opacity: 1,
+        y: 0,
+        transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] },
+      },
+    };
 
   return (
     <section
@@ -129,18 +152,15 @@ export function ProjectHero({
       <Container className="relative z-20 flex items-center justify-between gap-6">
         <Link
           href="/"
-          className="group inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-white/55 uppercase transition-colors hover:text-white"
+          className="group inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-white/55 uppercase transition-colors duration-300 ease-out hover:text-white"
         >
           <ArrowLeft
             aria-hidden
-            className="h-4 w-4 transition-transform group-hover:-translate-x-0.5"
+            className="h-4 w-4 transition-transform duration-300 ease-out group-hover:-translate-x-1"
           />
-          Back to the wall
+          Back
         </Link>
 
-        <span className="font-mono text-[11px] tracking-[0.2em] text-white/35 uppercase">
-          {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-        </span>
       </Container>
 
       {/* The open frame. Held at a third of a small screen so the backdrop always
@@ -152,12 +172,18 @@ export function ProjectHero({
           they are set further down where a reader goes looking for them. */}
       <motion.div
         style={still ? undefined : { y: openY, opacity: openFade }}
+        variants={container}
+        initial="hidden"
+        animate={revealed ? "show" : "hidden"}
         className="relative z-20"
       >
         <Container>
           {/* The client's mark, supplied as full-bleed artwork: no frame and no
               padding, only rounded corners. */}
-          <span className="relative block h-12 w-12 shrink-0 overflow-hidden rounded-2xl">
+          <motion.span
+            variants={item}
+            className="relative block h-12 w-12 shrink-0 overflow-hidden rounded-2xl"
+          >
             {project.logo ? (
               <Image
                 src={project.logo}
@@ -171,20 +197,27 @@ export function ProjectHero({
                 {monogram(project.name)}
               </span>
             )}
-          </span>
+          </motion.span>
 
-          <h1 className="font-display mt-6 text-[2.5rem] leading-[0.88] uppercase sm:text-[4rem] lg:text-[5rem]">
+          <motion.h1
+            variants={item}
+            className="font-display mt-6 text-[2rem] leading-[0.98] uppercase sm:text-[3rem] lg:text-[3.75rem]"
+          >
             {project.name}
-          </h1>
+          </motion.h1>
 
-          <span
+          <motion.span
             aria-hidden
-            className="mt-6 block h-1 w-16 bg-[var(--accent)] sm:w-24"
+            variants={item}
+            className="mt-6 block h-1 w-16 origin-left bg-[var(--accent)] sm:w-24"
           />
 
-          <p className="mt-6 max-w-3xl text-base leading-relaxed text-pretty text-white/70 sm:text-lg">
+          <motion.p
+            variants={item}
+            className="mt-6 max-w-3xl text-base leading-relaxed text-pretty text-white/70 sm:text-lg"
+          >
             {project.summary}
-          </p>
+          </motion.p>
         </Container>
       </motion.div>
     </section>
@@ -235,21 +268,19 @@ export function ProjectNext({ project }: { project: Project }) {
           className="group block"
           aria-label={`Next case: ${project.name}`}
         >
-          <span className="font-mono text-[11px] tracking-[0.25em] text-white/45 uppercase">
-            Next on the wall
-          </span>
+          <span className="block transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 motion-reduce:transform-none motion-reduce:transition-none">
+            <motion.span
+              style={still ? undefined : { y: nameY }}
+              className="mt-4 block"
+            >
+              <span className="font-display text-[1.5rem] leading-[1.02] uppercase transition-colors duration-500 group-hover:text-[var(--accent)] sm:text-[2rem]">
+                {project.name}
+              </span>
+            </motion.span>
 
-          <motion.span
-            style={still ? undefined : { y: nameY }}
-            className="mt-4 block"
-          >
-            <span className="font-display text-[1.75rem] leading-[1] uppercase transition-colors group-hover:text-[var(--accent)] sm:text-[2.5rem]">
-              {project.name}
+            <span className="mt-4 block max-w-xl text-sm leading-relaxed text-white/55 transition-colors duration-500 group-hover:text-white/75">
+              {project.blurb}
             </span>
-          </motion.span>
-
-          <span className="mt-4 block max-w-xl text-sm leading-relaxed text-white/55">
-            {project.blurb}
           </span>
         </Link>
       </Container>

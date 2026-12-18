@@ -1,5 +1,5 @@
 import { getSiteContent } from "@repo/db";
-import { EXPERTISE, JOB_TITLE, PERSONAL_URL, SITE_URL } from "@/lib/seo";
+import { EXPERTISE, JOB_TITLE, PERSONAL_URL, SERVICES, SITE_URL } from "@/lib/seo";
 
 // The list grows with the database, so it is rendered per request.
 export const dynamic = "force-dynamic";
@@ -29,6 +29,9 @@ export async function GET() {
     `> ${description}`,
     "",
     `- Name: ${profile.name}`,
+    profile.fullName && profile.fullName !== profile.name
+      ? `- Also known as: ${profile.fullName}`
+      : "",
     `- Role: ${role}`,
     location ? `- Location: ${location}` : "",
     profile.email ? `- Contact: ${profile.email}` : "",
@@ -42,6 +45,23 @@ export async function GET() {
     "## Expertise",
     "",
     ...EXPERTISE.map((item) => `- ${item}`),
+    "",
+    "## Services",
+    "",
+    `Work with ${profile.name} as a fullstack developer, modern web developer or IT consultant — remote, based in ${location || "Indonesia"}.`,
+    "",
+    ...SERVICES.map((item) => `- ${item}`),
+    "",
+    "## Also described as",
+    "",
+    `- ${role}`,
+    "- Fullstack Developer",
+    "- Modern Web Developer",
+    "- Software Engineer",
+    "- IT Consultant",
+    "- Web Application Developer",
+    "- Company Profile Website Developer",
+    "- Laravel, Next.js and React Developer",
     "",
     "## Company",
     "",

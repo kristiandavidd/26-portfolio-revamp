@@ -58,6 +58,34 @@ function ScrollReset() {
   return null;
 }
 
+/**
+ * Keeps the artwork from being saved or dragged out by accident: right-click
+ * is cancelled on images, and drags that start on an image never begin. Text
+ * selection and links are untouched.
+ */
+function ImageGuard() {
+  useEffect(() => {
+    const fromImage = (target: EventTarget | null) =>
+      target instanceof Element && target.closest("img") !== null;
+
+    const onContextMenu = (event: MouseEvent) => {
+      if (fromImage(event.target)) event.preventDefault();
+    };
+    const onDragStart = (event: DragEvent) => {
+      if (fromImage(event.target)) event.preventDefault();
+    };
+
+    document.addEventListener("contextmenu", onContextMenu);
+    document.addEventListener("dragstart", onDragStart);
+    return () => {
+      document.removeEventListener("contextmenu", onContextMenu);
+      document.removeEventListener("dragstart", onDragStart);
+    };
+  }, []);
+
+  return null;
+}
+
 export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   return (
     <ReactLenis
@@ -70,6 +98,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       }}
     >
       <ScrollReset />
+      <ImageGuard />
       {children}
     </ReactLenis>
   );

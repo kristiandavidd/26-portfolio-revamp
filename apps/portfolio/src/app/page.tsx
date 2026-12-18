@@ -2,6 +2,7 @@ import { Footer } from "@/components/layout/Footer";
 import { About } from "@/components/sections/About";
 import { Certifications } from "@/components/sections/Certifications";
 import { Community } from "@/components/sections/Community";
+import { Countdown } from "@/components/sections/Countdown";
 import { Dephilia } from "@/components/sections/Dephilia";
 import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
@@ -24,6 +25,7 @@ export default async function Home() {
         />
         <Certifications items={content.certifications} />
         <Community items={content.community} />
+        <Countdown />
       </main>
       <Footer profile={content.profile} />
     </>

@@ -91,7 +91,7 @@ export default async function DashboardPage() {
             <p className="font-mono text-[10px] tracking-[0.26em] text-brand uppercase">
               Overview
             </p>
-            <h1 className="font-display mt-3 max-w-xl text-[clamp(2rem,4vw,3.25rem)] leading-[0.95] text-balance uppercase">
+            <h1 className="font-display mt-3 max-w-xl text-[clamp(1.75rem,3.5vw,2.75rem)] leading-[1.02] text-balance uppercase">
               Everything in one place.
             </h1>
             <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/55">

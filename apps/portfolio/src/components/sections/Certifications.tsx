@@ -238,7 +238,7 @@ function Card({ item, index }: { item: Certification; index: number }) {
           browser. The titles are very different lengths, so natural wrapping put
           one card on a single line and the other on two, and the pair never
           lined up. The floor is only a safety net for very narrow screens. */}
-      <h3 className="font-display mt-8 min-h-[2.1em] text-[1.5rem] leading-[1.05] text-balance whitespace-pre-line text-black uppercase sm:text-[1.75rem]">
+      <h3 className="font-display mt-8 min-h-[2.2em] text-[1.25rem] leading-[1.1] text-balance whitespace-pre-line text-black uppercase sm:text-[1.5rem]">
         {item.name}
       </h3>
 
@@ -280,7 +280,6 @@ export function Certifications({ items }: { items: CertificationView[] }) {
           align="center"
           width="wide"
           title="Certified, not claimed"
-          description="Two credentials, earned rather than listed. Everything else I know is in the work."
         />
 
         <div

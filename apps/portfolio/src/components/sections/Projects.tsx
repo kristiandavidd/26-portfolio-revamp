@@ -165,11 +165,10 @@ function ProjectScene({ project, index }: { project: Project; index: number }) {
               sizes="100vw"
               quality={72}
               onLoad={() => setBackdropReady(true)}
-              className={`object-cover transition-[opacity,filter,transform] duration-[1100ms] ease-out ${
-                backdropReady
-                  ? "scale-100 opacity-100 blur-[0px]"
-                  : "scale-105 opacity-0 blur-2xl"
-              }`}
+              className={`object-cover transition-[opacity,filter,transform] duration-[1100ms] ease-out ${backdropReady
+                ? "scale-100 opacity-100 blur-[0px]"
+                : "scale-105 opacity-0 blur-2xl"
+                }`}
             />
           </motion.span>
 
@@ -196,9 +195,8 @@ function ProjectScene({ project, index }: { project: Project; index: number }) {
       >
         <Container>
           <div
-            className={`flex flex-col gap-12 lg:items-center lg:gap-12 ${
-              flip ? "lg:flex-row-reverse" : "lg:flex-row"
-            }`}
+            className={`flex flex-col gap-12 lg:items-center lg:gap-12 ${flip ? "lg:flex-row-reverse" : "lg:flex-row"
+              }`}
           >
             {/* Layer 3: the copy, running ahead of the scroll. Narrow enough
                 that the plate gets the larger share of the width, since the
@@ -213,26 +211,14 @@ function ProjectScene({ project, index }: { project: Project; index: number }) {
                 </p>
               ) : null}
               <h3
-                className={`font-display text-[2rem] leading-[0.9] text-white uppercase sm:text-[3rem] lg:text-[3.75rem] ${
-                  project.company ? "mt-4" : ""
-                }`}
+                className={`font-display text-[1.75rem] leading-[0.98] text-white uppercase sm:text-[2.25rem] lg:text-[2.75rem] ${project.company ? "mt-4" : ""
+                  }`}
               >
                 {project.name}
               </h3>
               <p className="mt-5 text-sm leading-relaxed text-white/60 sm:text-base">
                 {project.blurb}
               </p>
-
-              <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2">
-                {project.tags.map((tag) => (
-                  <li
-                    key={tag}
-                    className="font-mono text-[10px] tracking-wide text-white/45 uppercase"
-                  >
-                    [{tag}]
-                  </li>
-                ))}
-              </ul>
 
               <Link
                 href={`/projects/${project.slug}`}
@@ -355,8 +341,7 @@ export function Projects({ projects }: { projects: ProjectView[] }) {
     >
       <Container className="relative pt-20 sm:pt-28">
         <SectionHeader
-          title="Shipped, not demoed"
-          description="Nine systems built end to end: loyalty, ticketing, tournaments, messaging, IoT. Nothing here was a demo."
+          title="Engineering Log"
           tone="dark"
         />
       </Container>

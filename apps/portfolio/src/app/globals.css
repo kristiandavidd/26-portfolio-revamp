@@ -17,15 +17,17 @@
   --color-line: #e6e6e6;
 
   /* Typography */
-  --font-sans: var(--font-jakarta);
-  --font-mono: var(--font-jetbrains-mono);
-  --font-display: var(--font-axion);
+  --font-sans: var(--font-barlow);
+  --font-mono: var(--font-share-tech-mono);
+  --font-display: var(--font-fjalla-one);
+  --font-countdown: var(--font-share-tech-mono);
 }
 
 @layer base {
+
   html,
   body {
-    background-color: var(--color-white);
+    background-color: var(--color-black);
     color: var(--color-black);
   }
 
@@ -33,17 +35,24 @@
     overflow-x: clip;
   }
 
-  /* Axion runs wider than the face it replaced, so an overlong word breaks
-     inside its heading rather than pushing the page sideways. */
-  h1,
-  h2,
-  h3 {
-    overflow-wrap: break-word;
-  }
-
   ::selection {
     background-color: var(--color-orange);
     color: var(--color-white);
+  }
+
+  /* Tailwind's preflight leaves buttons with the default cursor, so every
+     enabled control opts into the hand cursor app-wide. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  /* Artwork is not a grab-and-go asset: no drag ghost, no selection, no
+     long-press callout on touch devices. Right-click is blocked in JS. */
+  img {
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+    user-select: none;
   }
 }
 
@@ -53,8 +62,23 @@
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
+  }
+}
+
+/* The incoming route drifts into place from the direction that was travelled:
+   sideways between the wall and a case, upward on the first paint. */
+@keyframes page-slide-in {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--slide-x, 0px), var(--slide-y, 20px), 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -64,6 +88,7 @@
   from {
     transform: translate3d(0, 0, 0);
   }
+
   to {
     transform: translate3d(-100%, 0, 0);
   }
@@ -73,14 +98,57 @@
   from {
     transform: translate3d(-100%, 0, 0);
   }
+
   to {
     transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Page loader ring: fills clockwise from point A all the way around (A → A),
+   then erases clockwise from A as well, and fills again. 289 is the
+   circumference of the r=46 circle; the ring never rotates. */
+@keyframes loader-sweep {
+  0% {
+    stroke-dashoffset: 289;
+  }
+
+  50% {
+    stroke-dashoffset: 0;
+  }
+
+  100% {
+    stroke-dashoffset: -289;
   }
 }
 
 @layer utilities {
   .page-in {
     animation: page-in 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* Held at its start pose under the loader curtain, then released the moment
+     the curtain begins to lift so the two motions read as one. */
+  .route-slide {
+    opacity: 0;
+    transform: translate3d(var(--slide-x, 0px), var(--slide-y, 20px), 0);
+    will-change: opacity, transform;
+  }
+
+  /* First paint has no curtain to wait behind: the page sits in place so the
+     translucent loader reveals it dimmed rather than a solid black sheet. */
+  .route-slide.is-live {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+
+  .route-slide.is-revealed {
+    animation: page-slide-in 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    will-change: auto;
+  }
+
+  .loader-ring {
+    animation: loader-sweep 1.6s ease-in-out infinite;
   }
 
   .marquee-left {
@@ -92,10 +160,24 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+
     .page-in,
     .marquee-left,
-    .marquee-right {
+    .marquee-right,
+    .loader-ring {
       animation: none;
+    }
+
+    .route-slide,
+    .route-slide.is-live,
+    .route-slide.is-revealed {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+
+    .loader-ring {
+      stroke-dashoffset: 0;
     }
   }
 }

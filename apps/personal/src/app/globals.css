@@ -18,9 +18,10 @@
   --color-line: #26262b;
   --color-sand: #1c1c21;
 
-  --font-sans: var(--font-jakarta);
-  --font-mono: var(--font-jetbrains-mono);
-  --font-display: var(--font-axion);
+  --font-sans: var(--font-barlow);
+  --font-mono: var(--font-share-tech-mono);
+  --font-display: var(--font-fjalla-one);
+  --font-countdown: var(--font-share-tech-mono);
 }
 
 @layer base {
@@ -35,17 +36,14 @@
     overflow-x: clip;
   }
 
-  /* Axion runs wider than the face it replaced, so an overlong word breaks
-     inside its heading rather than pushing the page sideways. */
-  h1,
-  h2,
-  h3 {
-    overflow-wrap: break-word;
-  }
-
   ::selection {
     background-color: var(--color-violet);
     color: #ffffff;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
   }
 }
 

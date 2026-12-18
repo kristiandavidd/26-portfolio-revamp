@@ -1,11 +1,12 @@
 import type { ProfileView } from "@repo/db";
+import { ScrambleText } from "@repo/ui";
 import { HeroVisual } from "./HeroVisual";
 
 export function Hero({ profile }: { profile: ProfileView }) {
   return (
     <section
       id="hero"
-      className="relative isolate flex scroll-mt-24 flex-col items-center overflow-hidden pt-16 lg:min-h-[max(100vh,40rem)] lg:pt-20"
+      className="relative isolate flex scroll-mt-24 flex-col items-center overflow-hidden bg-white pt-16 lg:min-h-[max(100vh,40rem)] lg:pt-20"
     >
       {/* Backlight: an orange glow sitting behind the portrait. It sits behind
           the artwork, so the portrait itself stays untouched. */}
@@ -18,9 +19,17 @@ export function Hero({ profile }: { profile: ProfileView }) {
         }}
       />
 
-      <h1 className="font-display relative z-20 w-full shrink-0 px-4 text-center text-[clamp(1.25rem,6vw,4.75rem)] leading-[0.95] text-balance sm:px-6">
-        <span className="block">{profile.heroLine1}</span>
-        <span className="block text-orange">{profile.heroLine2}</span>
+      <h1 className="font-display relative z-20 w-full shrink-0 px-4 text-center text-[clamp(1.75rem,6.5vw,4.75rem)] leading-[0.98] text-balance sm:px-6">
+        <span className="block">
+          <ScrambleText text={profile.heroLine1} duration={1600} />
+        </span>
+        <span className="block text-orange">
+          <ScrambleText
+            text={profile.heroLine2}
+            duration={1500}
+            delay={220}
+          />
+        </span>
       </h1>
 
       <div className="z-0 mt-10 w-full lg:absolute lg:inset-x-0 lg:bottom-0 lg:mx-auto lg:mt-0 lg:w-[min(100%,clamp(36rem,calc((100vh_-_9rem)*1.326),64rem))]">

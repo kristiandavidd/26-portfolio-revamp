@@ -25,8 +25,8 @@ const HALFTONE_DOTS = [
 ];
 
 /**
- * The same screen in any ink, so the hand-off band and the CTA panel are
- * literally the same plate printed twice rather than two lookalike patterns.
+ * The same screen in any ink, so any band that reuses it is literally the same
+ * plate printed twice rather than two lookalike patterns.
  */
 function halftone(ink: string) {
   return HALFTONE_DOTS.map((dot) => ({
@@ -36,11 +36,6 @@ function halftone(ink: string) {
 }
 
 const HALFTONE_ON_WHITE = halftone("var(--color-black)");
-// Dim white: the same dots that read as a press change on a white band would
-// shout at full strength on a black panel.
-const HALFTONE_ON_BLACK = halftone(
-  "color-mix(in srgb, var(--color-white) 22%, transparent)"
-);
 
 function monogram(name: string) {
   return name
@@ -203,7 +198,7 @@ function Product({
           )}
         </div>
 
-        <h3 className="font-display relative mt-8 text-[2.25rem] leading-[0.95] text-balance text-black uppercase sm:text-[3rem]">
+        <h3 className="font-display relative mt-8 text-[1.75rem] leading-[1] text-balance text-black uppercase sm:text-[2.25rem]">
           {product.name}
         </h3>
         <p className="relative mt-4 font-mono text-[10px] tracking-[0.2em] text-black/40 uppercase">
@@ -293,60 +288,64 @@ export function Dephilia({
         ))}
       </div>
 
-      <Container className="relative pb-20 sm:pb-28">
-        {/* The panel is the link rather than a button sitting in one, so the
-            whole block is the target and only the domain has to look pressable.
-            The tagline gets to be the headline here instead of sitting in the
-            header, where it was doing the same job twice. */}
-        <a
-          href={dephilia.url}
-          target="_blank"
-          rel="noreferrer noopener"
-          className="group relative mx-auto mt-14 flex w-full max-w-5xl flex-col items-center gap-6 overflow-hidden rounded-[16px] bg-black px-8 py-12 text-center sm:mt-16 sm:px-14 sm:py-16"
-        >
-          {/* The same screen that carries the hand-off band, printed in a dim
-              white instead of black and climbing from the foot of the panel.
-              Reusing the plate rather than drawing a second one keeps the
-              section printed throughout, and the dim ink keeps it as texture
-              rather than a second thing to read. */}
-          <span aria-hidden className="pointer-events-none absolute inset-0">
-            {HALFTONE_ON_BLACK.map((layer) => (
-              <span
-                key={layer.fade}
-                className="absolute inset-0"
-                style={{
-                  backgroundImage: layer.image,
-                  backgroundSize: GRID,
-                  maskImage: `linear-gradient(to top, #000 0%, #000 ${layer.fade * 0.3}%, transparent ${layer.fade}%)`,
-                  WebkitMaskImage: `linear-gradient(to top, #000 0%, #000 ${layer.fade * 0.3}%, transparent ${layer.fade}%)`,
-                }}
-              />
-            ))}
+      <div className="relative pb-20 sm:pb-28">
+        {/* Only the button is the link, so the rest of the panel stays a quiet
+            stage. The tagline runs edge to edge as a faint plate behind the
+            copy rather than as the headline itself. */}
+        <div className="relative mt-14 flex w-full flex-col items-center justify-center overflow-hidden bg-black py-20 text-center sm:mt-16 sm:py-28">
+          {/* The studio's own line, blown up past the panel edges so it fills
+              the full height and bleeds off the sides rather than sitting in
+              gutters. The panel clips it. Decorative only — the copy below
+              carries the message. */}
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-0 select-none"
+          >
+            <svg
+              viewBox="0 0 1000 200"
+              preserveAspectRatio="xMidYMid slice"
+              className="block h-full w-full"
+            >
+              <text
+                x="-60"
+                y="206"
+                textLength="1120"
+                lengthAdjust="spacingAndGlyphs"
+                fontSize="285"
+                fill="#353535"
+                className="font-display uppercase"
+              >
+                {dephilia.tagline}
+              </text>
+            </svg>
           </span>
 
-          <span className="relative font-mono text-[10px] tracking-[0.25em] text-white/40 uppercase">
-            The studio behind the work
-          </span>
+          {/* Gradient sits over the whole panel rather than on the glyphs, so
+              it always runs from the top edge to the bottom edge of the panel
+              and the last pixel is pure black regardless of the text bounds. */}
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,transparent_0%,#000000_100%)]"
+          />
 
-          <span className="font-display relative text-[1.75rem] leading-[0.95] text-balance text-white uppercase sm:text-[2.75rem]">
-            {dephilia.tagline}
-          </span>
+          <p className="relative max-w-xl px-6 text-sm leading-relaxed text-white/70 sm:text-base hover:translate-y-0.5 transition-300 transition-transform">
+            {dephilia.description}
+          </p>
 
           {/* A real button rather than an underlined line of text: on a black
               panel the affordance has to be carried by the fill, and the same
               orange as every other action on the site does that without having
               to be explained. */}
-          <span className="relative mt-2 inline-flex items-center gap-3 bg-orange px-6 py-3 font-mono text-[11px] tracking-[0.15em] text-white group-hover:text-orange uppercase transition-colors group-hover:bg-white">
-            {dephilia.url.replace(/^https?:\/\//, "")}
-            <span
-              aria-hidden
-              className="transition-transform duration-300 group-hover:translate-x-1.5"
-            >
-              &rarr;
-            </span>
-          </span>
-        </a>
-      </Container>
+          <a
+            href={dephilia.url}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="relative mt-8 inline-flex items-center bg-orange px-6 py-3 font-display text-md font-medium text-white transition-all hover:bg-white tracking-widest hover:text-orange uppercase hover:translate-y-0.5"
+          >
+            Visit Dephilia
+          </a>
+        </div>
+      </div>
     </section>
   );
 }

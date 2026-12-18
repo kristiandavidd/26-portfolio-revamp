@@ -1,5 +1,6 @@
 export { Container } from "./components/Container";
 export { SectionHeader } from "./components/SectionHeader";
+export { ScrambleText } from "./components/ScrambleText";
 export { Reveal } from "./components/Reveal";
 export { Button } from "./components/Button";
 export {

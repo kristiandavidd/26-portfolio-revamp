@@ -26,6 +26,16 @@ export async function generateMetadata({
     // its own subject.
     title: project.name,
     description: project.blurb,
+    keywords: Array.from(
+      new Set([
+        project.name,
+        ...project.tags,
+        `${profile.name} project`,
+        "Fullstack web development",
+        "Web application case study",
+        project.role,
+      ])
+    ),
     alternates: {
       canonical: `/projects/${project.slug}`,
     },
@@ -114,7 +124,7 @@ export default async function ProjectDetailPage({
               {project.tags.map((tag) => (
                 <li
                   key={tag}
-                  className="border border-white/20 px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] text-white/65 uppercase transition-colors hover:border-[var(--accent)] hover:text-white"
+                  className="border border-white/20 px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] text-white/65 uppercase"
                 >
                   {tag}
                 </li>
@@ -131,7 +141,7 @@ export default async function ProjectDetailPage({
             What it does
           </p>
 
-          <h2 className="font-display mt-5 max-w-2xl text-3xl leading-[1.05] text-balance uppercase sm:text-4xl">
+          <h2 className="font-display mt-5 max-w-2xl text-2xl leading-[1.1] text-balance uppercase sm:text-3xl">
             {project.features.length} parts, one system
           </h2>
 
@@ -155,18 +165,14 @@ export default async function ProjectDetailPage({
         <Container className="flex items-center justify-between gap-6 py-6">
           <Link
             href="/"
-            className="group inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-white/45 uppercase transition-colors hover:text-white"
+            className="group inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-white/45 uppercase transition-colors duration-300 ease-out hover:text-white"
           >
             <ArrowLeft
               aria-hidden
-              className="h-4 w-4 transition-transform group-hover:-translate-x-0.5"
+              className="h-4 w-4 transition-transform duration-300 ease-out group-hover:-translate-x-1"
             />
-            Back to the wall
+            Back
           </Link>
-
-          <span className="font-mono text-[11px] tracking-[0.2em] text-white/30 uppercase">
-            {position} / {total}
-          </span>
         </Container>
       </div>
 

@@ -31,7 +31,7 @@ export function About({ profile }: { profile: ProfileView }) {
               {profile.name}
             </p>
             {profile.aboutHeading ? (
-              <h2 className="font-display mt-3 text-2xl leading-[1.1] text-balance text-white sm:mt-4 sm:text-4xl lg:text-5xl">
+              <h2 className="font-display mt-3 text-2xl leading-[1.12] text-balance text-white sm:mt-4 sm:text-3xl lg:text-4xl">
                 {profile.aboutHeading}
               </h2>
             ) : null}

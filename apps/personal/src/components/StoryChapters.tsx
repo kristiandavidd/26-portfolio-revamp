@@ -72,7 +72,7 @@ export function StoryChapters({ chapters }: { chapters: PersonalChapterView[] })
                   {chapter.year || "Undated"}
                 </span>
                 {chapter.title ? (
-                  <span className="font-display mt-3 block text-3xl leading-tight text-balance transition-colors group-hover:text-violet sm:text-4xl">
+                  <span className="font-display mt-3 block text-2xl leading-tight text-balance transition-colors group-hover:text-violet sm:text-3xl">
                     {chapter.title}
                   </span>
                 ) : null}
@@ -93,7 +93,7 @@ export function StoryChapters({ chapters }: { chapters: PersonalChapterView[] })
               >
                 {chapter.subchapters.map((subchapter) => (
                   <section key={subchapter.id}>
-                    <h3 className="font-display text-2xl leading-tight text-balance">
+                    <h3 className="font-display text-xl leading-tight text-balance">
                       {subchapter.title}
                     </h3>
 

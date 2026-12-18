@@ -61,7 +61,7 @@ export default async function LoginPage() {
           <p className="font-mono text-[10px] tracking-[0.28em] text-brand uppercase">
             One source of truth
           </p>
-          <h1 className="font-display mt-6 text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.95] text-balance text-white uppercase">
+          <h1 className="font-display mt-6 text-[clamp(1.75rem,4vw,3.25rem)] leading-[1.02] text-balance text-white uppercase">
             Content, without the guesswork.
           </h1>
           <p className="mt-6 max-w-md text-sm leading-relaxed text-white/55">
@@ -120,7 +120,7 @@ export default async function LoginPage() {
           <p className="font-mono text-[10px] tracking-[0.24em] text-brand uppercase">
             Sign in
           </p>
-          <h2 className="font-display mt-3 text-3xl tracking-wide text-ink uppercase">
+          <h2 className="font-display mt-3 text-2xl tracking-wide text-ink uppercase">
             Welcome back
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted">

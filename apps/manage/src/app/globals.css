@@ -13,9 +13,10 @@
   --color-sand: #f0e9de;
   --color-muted: #7b746b;
 
-  --font-sans: var(--font-jakarta);
-  --font-mono: var(--font-jetbrains-mono);
-  --font-display: var(--font-axion);
+  --font-sans: var(--font-barlow);
+  --font-mono: var(--font-share-tech-mono);
+  --font-display: var(--font-fjalla-one);
+  --font-countdown: var(--font-share-tech-mono);
 }
 
 @layer base {
@@ -26,14 +27,6 @@
     color: var(--color-ink);
   }
 
-  /* Axion runs wider than the face it replaced, so an overlong word breaks
-     inside its heading rather than pushing the panel sideways. */
-  h1,
-  h2,
-  h3 {
-    overflow-wrap: break-word;
-  }
-
   ::selection {
     background-color: var(--color-brand);
     color: #ffffff;
@@ -42,6 +35,11 @@
   :focus-visible {
     outline: 2px solid var(--color-brand);
     outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
   }
 }
 

@@ -84,7 +84,7 @@ export default async function PersonalHome() {
               </span>
             ) : null}
 
-            <h1 className="font-display mt-6 text-[clamp(2.25rem,7vw,5rem)] leading-[0.92] text-balance text-white">
+            <h1 className="font-display mt-6 text-[clamp(1.75rem,5.5vw,3.5rem)] leading-[1.02] text-balance text-white">
               {profile.name || "Hello."}
             </h1>
 
@@ -117,7 +117,7 @@ export default async function PersonalHome() {
                   <BookOpen size={18} aria-hidden />
                 </span>
                 <span className="min-w-0">
-                  <span className="font-display block text-2xl leading-none text-white sm:text-3xl">
+                  <span className="font-display block text-xl leading-none text-white sm:text-2xl">
                     Read the story
                   </span>
                   <span className="mt-2 block truncate text-xs text-white/60">
